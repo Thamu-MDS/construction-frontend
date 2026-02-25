@@ -1,0 +1,77 @@
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base variables */
+@layer base {
+  :root {
+    --color-primary: #1E5FFF;
+    --color-primary-700: #143AAC;
+    --color-accent: #00BFA6;
+    --bg: #FFFFFF;
+    --muted: #9AA3B2;
+    --surface: #F7F9FB;
+    --border: #E6E9EE;
+    --text: #24303A;
+    --radius: 12px;
+    --shadow-sm: 0 1px 3px rgba(15,23,42,0.06);
+    --shadow-md: 0 8px 24px rgba(15,23,42,0.08);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color: var(--text);
+    background-color: var(--bg);
+  }
+}
+
+/* Components */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-[0.75rem] px-[1rem] py-[0.5rem] rounded-lg font-semibold transition-all duration-150 ease-in-out;
+  }
+
+  .btn-primary {
+    @apply bg-[var(--color-primary)] text-white;
+  }
+
+  .btn-primary:hover {
+    @apply bg-[var(--color-primary-700)];
+  }
+
+  .card {
+    @apply bg-white border border-[#F3F4F6] rounded-[var(--radius)] p-[1.25rem] shadow-sm;
+  }
+
+  .container {
+    @apply mx-auto px-[1.25rem] max-w-[1200px];
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 1023px) {
+    .features-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
